@@ -223,8 +223,9 @@ def researcher_agent(state: AgentState):
         if not formatted_results:
             raise ValueError("No usable research results were returned.")
 
+        
         prompt = f"""
-        You are an expert research agent.
+        You are an expert research analyst.
 
         Research topic:
         {task}
@@ -235,29 +236,59 @@ def researcher_agent(state: AgentState):
         Previous research:
         {state['research_data']}
 
-        Produce structured research covering:
-        1. Important facts
-        2. Key information
-        3. Relevant examples
-        4. Recent developments
-        5. Supporting evidence
+        Your task is to produce a properly structured research report.
+
+        STRICT FORMATTING REQUIREMENTS:
+
+        - Use Markdown formatting throughout your response.
+        - Put every main section on a separate line using ### headings.
+        - Put subsections on separate lines using #### headings.
+        - Use bullet points (-) for individual facts and explanations.
+        - Use bold text for important terms and key findings.
+        - Leave a blank line between headings, paragraphs, and bullet points.
+        - Never combine multiple sections into one paragraph.
+        - Do not write the entire response as continuous prose.
+
+        Cover these sections:
+
+        ### 1. Important Facts
+        ### 2. Key Information
+        ### 3. Relevant Examples
+        ### 4. Recent Developments
+        ### 5. Supporting Evidence
+        ### 6. Uncertainty or Missing Information
 
         Use only information supported by the search results.
         Clearly identify uncertainty or missing information.
         Do not invent facts or sources.
+
+        Return only the formatted Markdown research findings.
         """
 
+        
         response = llm.invoke(prompt)
 
         research_data = response.content
 
+        if isinstance(research_data, list):
+            research_data = "\n".join(
+                item.get("text", "")
+                if isinstance(item, dict)
+                else str(item)
+                for item in research_data
+            )
+
+        research_data = str(research_data)
+
+
         if state["research_data"]:
             research_data = (
                 state["research_data"]
-                + "\n\nAdditional Research:\n"
+                + "\n\n---\n\n"
+                + "## Additional Research\n\n"
                 + research_data
             )
-
+            
         return {
             "research_data": research_data,
             "sources": state["sources"] + new_sources,
