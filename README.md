@@ -6,7 +6,7 @@ The application coordinates specialized AI agents to perform web research, analy
 
 ## Live Demo
 
-Coming Soon
+[Try Supervisor Multi AI Agents App](https://supervisor-multi-ai-agent-cs7sgcuyjofzwbanzeumzv.streamlit.app/)
 
 ## Features
 
