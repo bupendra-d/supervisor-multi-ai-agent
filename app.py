@@ -16,11 +16,10 @@ load_dotenv()
 
 st.set_page_config(
     page_title="Supervisor Multi-AI Agent",
-    page_icon="🤖",
     layout="wide"
 )
 
-MODEL_NAME = os.getenv("GEMMA_MODEL", "gemini-3.5-flash-lite")
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 MAX_RESEARCH_ROUNDS = 2
 MAX_SEARCH_RESULTS = 5
 
@@ -57,21 +56,10 @@ st.markdown(
     "specialized AI agents to research, analyze and generate a report."
 )
 
-with st.sidebar:
-    st.header("⚙️ Configuration")
-
-    st.write(f"**LLM:** {MODEL_NAME}")
-    st.write("**Framework:** LangGraph")
-    st.write("**Research:** Tavily")
-    st.write(f"**Maximum research rounds:** {MAX_RESEARCH_ROUNDS}")
-
-    st.divider()
-
-    st.caption("Researcher → Analyst → Writer")
 
 if not google_api_key or not tavily_api_key:
     st.error(
-        "Missing API credentials. Add GROQ_API_KEY and "
+        "Missing API credentials. Add GOOGLE_API_KEY and "
         "TAVILY_API_KEY to your local .env file."
     )
     st.stop()
